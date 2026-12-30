@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (24 supplied records),24 records processed; ALERT/NORMAL assigned by value > threshold,24 records processed; ALERT=13; NORMAL=11,PASS,evidence/validation-run.log; output/sensor-simulation-output.csv
+T02,Missing or empty input (header only),NO DATA message; no output file generated,NO DATA: input file contains zero records; output was not generated.,PASS,evidence/validation-run.log; validation/empty-input.csv
+T03,Constraint violation (negative value),Reject record with clear error; return code 2,return code=2; ERROR: line 2: value and threshold must be non-negative,PASS,evidence/validation-run.log; validation/invalid-negative-value.csv
